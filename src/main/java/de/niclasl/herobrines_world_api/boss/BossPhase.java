@@ -7,7 +7,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.Locale;
 
 public enum BossPhase implements StringRepresentable {
-    PHASE_1, PHASE_2, PHASE_3, PHASE_4;
+    PHASE_1, PHASE_2, PHASE_3;
 
     public static final Codec<BossPhase> CODEC =
             StringRepresentable.fromEnum(BossPhase::values);

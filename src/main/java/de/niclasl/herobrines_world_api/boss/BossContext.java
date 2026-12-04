@@ -13,6 +13,7 @@ public class BossContext {
     private int abilityCooldown;
     private int minionCooldown;
     private int teleportCooldown;
+    private int teleportBeforeCooldown;
 
     private int healCooldown;
     private int healChargeTicks;
@@ -43,6 +44,10 @@ public class BossContext {
 
         if (teleportCooldown > 0) {
             teleportCooldown--;
+        }
+
+        if (teleportBeforeCooldown > 0 && teleportCooldown == 0) {
+            teleportBeforeCooldown--;
         }
 
         if (healCooldown > 0) {
@@ -96,6 +101,14 @@ public class BossContext {
 
     public void setTeleportCooldown(int teleportCooldown) {
         this.teleportCooldown = teleportCooldown;
+    }
+
+    public int getTeleportBeforeCooldown() {
+        return teleportBeforeCooldown;
+    }
+
+    public void setTeleportBeforeCooldown(int teleportBeforeCooldown) {
+        this.teleportBeforeCooldown = teleportBeforeCooldown;
     }
 
     public int getHealCooldown() {
