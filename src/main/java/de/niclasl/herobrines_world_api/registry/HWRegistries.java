@@ -1,6 +1,5 @@
 package de.niclasl.herobrines_world_api.registry;
 
-import de.niclasl.herobrines_world_api.access.AccessMode;
 import de.niclasl.herobrines_world_api.boss.Ability;
 import de.niclasl.herobrines_world_api.boss.BossFactory;
 import de.niclasl.herobrines_world_api.boss.BossType;
@@ -9,7 +8,6 @@ import de.niclasl.herobrines_world_api.structure.StructureAPI;
 import de.niclasl.herobrines_world_api.structure.StructureDefinition;
 
 public class HWRegistries {
-    public static final HWRegistry<AccessMode> ACCESS_MODES = new HWRegistry<>();
     public static final HWRegistry<RewardType> REWARD_TYPES = new HWRegistry<>();
     public static final HWRegistry<StructureDefinition> STRUCTURES = new HWRegistry<>();
     public static final HWRegistry<BossType> BOSS_TYPES = new HWRegistry<>();
