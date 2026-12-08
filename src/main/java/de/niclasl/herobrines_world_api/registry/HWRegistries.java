@@ -4,7 +4,6 @@ import de.niclasl.herobrines_world_api.boss.Ability;
 import de.niclasl.herobrines_world_api.boss.BossFactory;
 import de.niclasl.herobrines_world_api.boss.BossType;
 import de.niclasl.herobrines_world_api.leaderboard.RewardType;
-import de.niclasl.herobrines_world_api.structure.StructureAPI;
 import de.niclasl.herobrines_world_api.structure.StructureDefinition;
 
 public class HWRegistries {
@@ -13,14 +12,4 @@ public class HWRegistries {
     public static final HWRegistry<BossType> BOSS_TYPES = new HWRegistry<>();
     public static final HWRegistry<BossFactory> BOSSES = new HWRegistry<>();
     public static final HWRegistry<Ability> ABILITIES = new HWRegistry<>();
-
-    private static StructureAPI structureAPI;
-
-    public static void registerStructureAPI(StructureAPI api){
-        structureAPI = api;
-    }
-
-    public static StructureAPI structures(){
-        return structureAPI;
-    }
 }

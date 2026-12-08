@@ -4,5 +4,7 @@ public interface IBoss {
 
     BossType getBossType();
 
-    void setBossContext(BossContext bossContext);
+    void setContext(BossContext bossContext);
+
+    BossContext getContext();
 }

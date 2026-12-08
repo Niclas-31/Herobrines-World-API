@@ -9,6 +9,7 @@ import java.util.UUID;
 
 public abstract class Boss extends Monster implements IBoss {
     private UUID arenaID;
+    protected BossContext context;
 
     protected Boss(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -22,5 +23,15 @@ public abstract class Boss extends Monster implements IBoss {
 
     public UUID getArenaID() {
         return arenaID;
+    }
+
+    @Override
+    public void setContext(BossContext context) {
+        this.context = context;
+    }
+
+    @Override
+    public BossContext getContext() {
+        return context;
     }
 }

@@ -7,16 +7,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.List;
 
-public class BossArena {
-    private final BoundingBox bounds;
-    private final List<BlockPos> entrancePositions;
-    private boolean active;
-
-    public BossArena(BoundingBox bounds, List<BlockPos> entrancePositions, boolean active) {
-        this.bounds = bounds;
-        this.entrancePositions = entrancePositions;
-        this.active = active;
-    }
+public record BossArena(BoundingBox bounds, List<BlockPos> entrancePositions) {
 
     public static final Codec<BossArena> CODEC =
             RecordCodecBuilder.create(instance -> instance.group(
@@ -34,33 +25,14 @@ public class BossArena {
                             .forGetter(arena -> arena.bounds.maxZ()),
                     BlockPos.CODEC.listOf()
                             .fieldOf("entrance_positions")
-                            .forGetter(BossArena::getEntrancePositions),
-                    Codec.BOOL.fieldOf("active")
-                            .forGetter(BossArena::isActive)
+                            .forGetter(BossArena::entrancePositions)
             ).apply(instance, (minX, minY, minZ, maxX, maxY, maxZ,
-                               entrancePositions, active) ->
+                               entrancePositions) ->
                     new BossArena(
                             new BoundingBox(minX, minY, minZ, maxX, maxY, maxZ),
-                            entrancePositions,
-                            active
+                            entrancePositions
                     )
             ));
-
-    public BoundingBox bounds() {
-        return bounds;
-    }
-
-    public List<BlockPos> getEntrancePositions() {
-        return entrancePositions;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
 
     public boolean contains(BlockPos pos) {
         return bounds.isInside(pos);

@@ -1,20 +1,21 @@
 package de.niclasl.herobrines_world_api.event;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.Event;
+
+import java.util.UUID;
 
 public class StructureLoadEvent extends Event {
 
-    private final Identifier structureId;
+    private final UUID structureId;
     private final BlockPos position;
 
-    public StructureLoadEvent(Identifier structureId, BlockPos position) {
+    public StructureLoadEvent(UUID structureId, BlockPos position) {
         this.structureId = structureId;
         this.position = position;
     }
 
-    public Identifier getStructureId() {
+    public UUID getStructureId() {
         return structureId;
     }
 
@@ -23,13 +24,13 @@ public class StructureLoadEvent extends Event {
     }
 
     public static class Pre extends StructureLoadEvent {
-        public Pre(Identifier structureId, BlockPos position) {
+        public Pre(UUID structureId, BlockPos position) {
             super(structureId, position);
         }
     }
 
     public static class Post extends StructureLoadEvent {
-        public Post(Identifier structureId, BlockPos position) {
+        public Post(UUID structureId, BlockPos position) {
             super(structureId, position);
         }
     }
