@@ -6,16 +6,16 @@ import net.neoforged.bus.api.Event;
 
 public class StructureLoadEvent extends Event {
 
-    private final Identifier id;
+    private final Identifier structureId;
     private final BlockPos position;
 
-    public StructureLoadEvent(Identifier id, BlockPos position) {
-        this.id = id;
+    public StructureLoadEvent(Identifier structureId, BlockPos position) {
+        this.structureId = structureId;
         this.position = position;
     }
 
-    public Identifier getId() {
-        return id;
+    public Identifier getStructureId() {
+        return structureId;
     }
 
     public BlockPos getPosition() {
@@ -23,14 +23,14 @@ public class StructureLoadEvent extends Event {
     }
 
     public static class Pre extends StructureLoadEvent {
-        public Pre(Identifier id, BlockPos position) {
-            super(id, position);
+        public Pre(Identifier structureId, BlockPos position) {
+            super(structureId, position);
         }
     }
 
     public static class Post extends StructureLoadEvent {
-        public Post(Identifier id, BlockPos position) {
-            super(id, position);
+        public Post(Identifier structureId, BlockPos position) {
+            super(structureId, position);
         }
     }
 }
